@@ -24,12 +24,24 @@ $('.film').onclick=()=>{menu(false);dialog.showModal();video.play().catch(()=>{}
 dialog.onclick=e=>{if(e.target!==video)dialog.close()}
 dialog.onclose=()=>video.pause()
 const forms=[['互相','你靠著我，我也靠著你。'],['陪伴','平凡的日子，想和你一起過。'],['鼓勵','去試試吧，我會在這裡替你加油。'],['依靠','累了，就回來歇一會兒。']]
+const drawings=forms.map((_,i)=>{
+ const img=new Image()
+ img.src='assets/hug'+i+'.webp'
+ img.decode().catch(()=>{})
+ return img
+})
 forms.forEach(([name,msg],i)=>{
  const b=document.createElement('button')
  b.textContent=name
  b.onclick=()=>{
   for(const item of $('#choices').children)item.setAttribute('aria-pressed',item===b)
-  changeImage($('#drawing'),'assets/hug'+i+'.png',name+'造型')
+  const drawing=$('#drawing')
+  if(drawing.src!==drawings[i].src){
+   drawing.src=drawings[i].src
+   drawing.alt=name+'造型'
+   drawing.getAnimations().forEach(a=>a.cancel())
+   if(!motion.matches)drawing.animate([{opacity:.85},{opacity:1}],{duration:100})
+  }
   $('#words').textContent='「'+msg+'」'
  }
  $('#choices').append(b)
@@ -77,21 +89,36 @@ function indicate(on){
  sound.setAttribute('aria-pressed',on)
  sound.title=sound.querySelector('b').textContent=on?'暫停音樂':'播放音樂'
 }
+let autoPending=true
 async function playMusic(){
+ if(dialog.open)return
+ indicate(true)
  try{await bgm.play()}catch(e){
   if(e.name!=='AbortError'){
    indicate(false)
-   sound.title='音樂無法播放，請再試一次'
+   if(e.name!=='NotAllowedError')sound.title='音樂無法播放，請再試一次'
   }
  }
 }
 sound.onclick=()=>{
- indicate(!enabled)
- if(enabled)playMusic()
- else bgm.pause()
+ autoPending=false
+ if(!enabled)playMusic()
+ else {indicate(false);bgm.pause()}
 }
+bgm.addEventListener('playing',()=>{autoPending=false})
+function resumeOnGesture(e){
+ if(!autoPending||!e.isTrusted||dialog.open||e.target.closest?.('#sound,.film,dialog'))return
+ if(!enabled)playMusic()
+}
+document.addEventListener('click',resumeOnGesture)
+document.addEventListener('keydown',resumeOnGesture)
+playMusic()
 $('.film').addEventListener('click',()=>bgm.pause())
-dialog.addEventListener('close',()=>{if(enabled)playMusic()})
+dialog.addEventListener('close',()=>{if(enabled||autoPending)playMusic()})
+const backTop=$('#backTop')
+function toggleBackTop(){backTop.hidden=scrollY<innerHeight*.5}
+window.addEventListener('scroll',toggleBackTop,{passive:true})
+toggleBackTop()
 
 // Replay only after a section has fully passed out of view.
 if('IntersectionObserver' in window){

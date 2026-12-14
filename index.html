@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>片片聲跡｜Fragments of Sound</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1214b">
 <body>
 <svg width="0" height="0" class="symbols"><symbol id="arrow" viewBox="0 0 28 20"><path d="M1 10H26M18 2L26 10L18 18" stroke="currentColor" fill="none" stroke-width="1.4"/></symbol></svg>
 <main>
@@ -40,7 +40,7 @@
  <div><small>The Collection</small><h2>四種擁抱</h2>
  <p>我們把張開的雙臂化成圓形底座。換個姿勢，就能說出不同的心意。</p>
  <div id="choices"></div><p id="words" aria-live="polite"></p></div>
- <figure><img loading="lazy" id="drawing" src="assets/hug0.png" alt="互相造型"><figcaption>造型設計示意</figcaption></figure>
+ <figure><img id="drawing" src="assets/hug0.webp" alt="互相造型"><figcaption>造型設計示意</figcaption></figure>
 </section>
 <section id="flowers" class="pad">
  <small>Language of Flowers</small><h2>花語圖鑑</h2>
@@ -65,12 +65,13 @@
 </section>
 </main>
 <footer><img src="assets/logo.png" alt="片片聲跡"><a href="#top">回到頂端 ↑</a></footer>
-<audio id="bgm" loop preload="none" src="assets/echo.wav"></audio>
+<a id="backTop" href="#top" hidden aria-label="回到頂端" title="回到頂端"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<audio id="bgm" loop preload="auto" src="assets/echo.wav"></audio>
 <button id="sound" aria-label="背景音樂" aria-pressed="false" title="播放背景音樂">
  <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>播放音樂</b>
 </button>
 <dialog aria-label="片片聲跡宣傳影片"><button aria-label="關閉影片">×</button><video controls playsinline preload="none" src="assets/film.mp4"></video></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=1214b"></script>
 </body></html>
 
 

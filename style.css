@@ -168,3 +168,7 @@ footer{padding-right:max(11%,180px)}
  }
 }
 .symbols{display:none}
+#backTop:not([hidden]){display:grid;place-items:center;position:fixed;z-index:3;bottom:82px;right:2.6%;width:46px;height:46px;border-radius:50%;background:#211b16ed;color:#f8e0bd;border:1px solid #e4c49588;box-shadow:0 4px 22px #21160524}
+#backTop svg{transform:rotate(-90deg)}
+#backTop:hover{background:#f7e0be;color:#3f2b1c}
+@media(max-width:760px){#backTop:not([hidden]){right:5%;bottom:76px;width:44px;height:44px}}
