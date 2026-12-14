@@ -48,7 +48,7 @@ h2{font-size:clamp(32px,3.3vw,62px);margin:16px 0 26px}
 p+p{margin-top:16px}
 #forms{background:#eee6da}
 figure{text-align:center}
-figure img{width:75%;margin:auto;mix-blend-mode:multiply}
+figure img{width:75%;margin:auto;mix-blend-mode:normal}
 figcaption{font-size:13px;color:#736456}
 #choices{gap:8px;margin:32px 0}
 #choices button{border:1px solid #ae9b85;border-radius:30px;padding:11px 0;width:23%}

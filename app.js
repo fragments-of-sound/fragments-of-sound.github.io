@@ -29,7 +29,7 @@ forms.forEach(([name,msg],i)=>{
  b.textContent=name
  b.onclick=()=>{
   for(const item of $('#choices').children)item.setAttribute('aria-pressed',item===b)
-  changeImage($('#drawing'),'assets/style'+i+'.webp',name+'造型')
+  changeImage($('#drawing'),'assets/hug'+i+'.png',name+'造型')
   $('#words').textContent='「'+msg+'」'
  }
  $('#choices').append(b)
