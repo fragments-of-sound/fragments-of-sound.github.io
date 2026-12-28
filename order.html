@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>開始客製｜片片聲跡</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src https://script.google.com https://script.googleusercontent.com">
+<link rel="stylesheet" href="order.css">
+<script defer src="order.js"></script>
+</head>
+<body>
+<header><a href="index.html"><img src="assets/brand.svg" alt="片片聲跡"></a><span>客製訂購 ・ 展場自取</span><a href="index.html">← 回首頁</a></header>
+<main>
+<aside>
+ <small>FRAGMENTS OF SOUND</small>
+ <div class="art"><img id="model" src="assets/hug0.webp" alt="互相"><div id="record"><img hidden id="photo" alt="照片預覽"></div></div>
+ <div class="caption"><h2 id="selection"></h2><div id="bouquet"></div><p id="summary"></p><span>配色示意 ・ 花朵以所選清單為準</span></div>
+</aside>
+<div class="panel">
+ <ol><li>造型</li><li>花語</li><li>影音</li><li>取件</li><li>確認</li></ol>
+ <section>
+ <h1 tabindex="-1">選一個擁抱</h1><p>想把哪一種心意送給對方？</p>
+ <div class="grid" id="models"></div>
+ <h3>唱片顏色</h3><div id="colors"></div>
+ </section>
+ <section hidden>
+ <h1 tabindex="-1">用花說一句話</h1><p>選 1 至 3 種花，點選已選的花即可取消。</p>
+ <div class="grid" id="flowers"></div>
+ </section>
+ <section hidden>
+ <h1 tabindex="-1">那一天的照片和歌</h1><p>選擇你自己的照片和音樂。確認送出時才會上傳，範例只供預覽。</p><form id="files"><input type="hidden" name="data" id="data">
+ <h3>唱片照片</h3><p>JPG、PNG 或 WebP，最多 10 MB</p>
+ <div class="row"><button type="button" id="sample">使用範例圖</button><label class="upload">選擇照片<input name="pic" id="pic" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+ <p id="picName"></p>
+ <h3>想放進唱片的聲音</h3><p>MP3、WAV 或 M4A，最多 25 MB</p>
+ <div class="row"><button type="button" id="track">使用範例曲</button><label class="upload">選擇音樂<input name="song" id="song" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/mp4"></label></div>
+ <p id="songName"></p><audio controls preload="none" src="assets/echo.wav"></audio></form>
+ </section>
+ <section hidden>
+ <h1 tabindex="-1">到展場取件</h1><p id="contactHint">請留下取件暱稱和一種聯絡方式，方便團隊確認製作細節與取件時間。</p>
+
+ <label>取件暱稱<input id="nickname" autocomplete="off" placeholder="例如 小花" maxlength="18"></label>
+ <label>電子信箱或手機號碼<input id="contact" maxlength="120" autocomplete="off" placeholder="電子信箱或 09 開頭的 10 碼手機號碼"></label>
+ <label>取件時段<select id="time"><option>展覽期間 上午 10:00–12:00</option><option>展覽期間 下午 13:00–16:00</option></select></label>
+ <label>送給對方的一句話（選填）<textarea id="note" autocomplete="off" rows="3" maxlength="80"></textarea></label>
+ </section>
+ <section hidden>
+ <h1 tabindex="-1">確認你的禮物</h1><p id="reviewHint">核對資料及附件。送出後請等候訂單編號出現。</p>
+ <dl></dl>
+ <div class="privacy">片片聲跡團隊使用聯絡資料、照片、音檔及留言製作客製作品與聯絡取件。資料存放在專用 Google 雲端硬碟。每日檢查訂單狀態，完成滿 30 天或取消滿 7 天後移至垃圾桶，Google 通常再保留 30 天。待處理及製作中訂單會繼續保留。如需更正、取消或提前刪除，請向展場團隊提供訂單編號。</div>
+ <label class="agree"><input type="checkbox" id="consent">我已閱讀並同意上述用途，且有權提供這些照片及音檔。</label>
+ </section>
+ <section hidden>
+ <small>THANK YOU</small><h1 tabindex="-1">已收到你的訂單</h1><p>訂單編號 <strong id="serial"></strong></p>
+ <p>謝謝你來到片片聲跡。請截圖保存訂單編號，實際取件時間以團隊聯絡確認為準。</p>
+ <button class="primary" id="reset">再做一份禮物</button>
+ </section>
+ <div id="error" role="alert" tabindex="-1"></div>
+
+ <footer><button id="prev">上一步</button><button class="primary" id="next">下一步 →</button></footer>
+</div>
+</main>
+</body></html>

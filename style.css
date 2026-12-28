@@ -168,6 +168,13 @@ footer{padding-right:max(11%,180px)}
  }
 }
 .symbols{display:none}
+.heroActions,.custom{display:flex;align-items:center;gap:16px}
+.custom{margin-top:40px;height:54px;border:1px solid #f5e4c9;border-radius:40px;padding:0 24px;color:#f5e4c9}
+.custom:hover{background:#f5e4c9;color:#261c13}
+@media(max-width:760px){
+ .heroActions{gap:10px}
+ .heroActions a{width:min(39vw,145px);margin-top:19px;height:44px;justify-content:center;padding:0;gap:8px;font-size:14px}
+}
 #backTop:not([hidden]){display:grid;place-items:center;position:fixed;z-index:3;bottom:82px;right:2.6%;width:46px;height:46px;border-radius:50%;background:#211b16ed;color:#f8e0bd;border:1px solid #e4c49588;box-shadow:0 4px 22px #21160524}
 #backTop svg{transform:rotate(-90deg)}
 #backTop:hover{background:#f7e0be;color:#3f2b1c}
