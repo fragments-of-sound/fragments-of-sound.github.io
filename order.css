@@ -2,8 +2,8 @@
 [hidden]{display:none!important}
 body{margin:0;background:#faf7f1;color:#382d24;font:16px/1.65 "Microsoft JhengHei",sans-serif;letter-spacing:.04em}
 header,main,footer,.row,#colors,ol,#bouquet{display:flex;align-items:center}
-header{background:#191511;color:#f6e6cd;padding:20px 6%;justify-content:space-between;font-size:14px}
-header img{display:block;width:150px;filter:brightness(1.48)}
+header{background:#f7f0e3;color:#493828;border-bottom:1px solid #e6d9c5;padding:20px 6%;justify-content:space-between;font-size:14px}
+header img{display:block;width:150px;filter:brightness(.72)}
 a{text-decoration:none;color:inherit}
 main{max-width:1380px;margin:auto;align-items:start;gap:6%;padding:4vw 5%}
 aside{width:42%;position:sticky;top:24px;background:radial-gradient(ellipse at 50% 40%,#fff9ec,#ece1cd);border-radius:50% 50% 8px 8px;text-align:center;padding:68px 12px 32px}

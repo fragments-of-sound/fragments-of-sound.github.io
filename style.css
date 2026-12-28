@@ -14,7 +14,7 @@ img{width:100%;display:block}svg{width:24px;height:20px}
 .photos:after{content:"";background:linear-gradient(90deg,#100d0b 0%,#0c0907 26%,#0c0907 38%,transparent 59%),linear-gradient(#050302aa,transparent 26%,transparent 72%,#0b0806dd)}
 header,nav,.film,.label,.explore,.controls,.pager,footer,#choices{display:flex;align-items:center}
 header{height:108px;margin:0 6%;justify-content:space-between;font-size:15px}
-.logo{width:166px;filter:brightness(1.48);mix-blend-mode:screen}
+.logo{width:166px;filter:brightness(.72)}
 nav{gap:3.2vw}
 nav a:hover,footer a:hover{color:#d19e63}
 .film,.explore{border-radius:40px;gap:13px;justify-content:center}
@@ -52,7 +52,7 @@ figure img{width:75%;margin:auto;mix-blend-mode:normal}
 figcaption{font-size:13px;color:#736456}
 #choices{gap:8px;margin:32px 0}
 #choices button{border:1px solid #ae9b85;border-radius:30px;padding:11px 0;width:23%}
-#choices button[aria-pressed=true],.pager button:hover{background:#463729;color:white}
+#choices button[aria-pressed=true],.pager button:hover{background:#ead8ba;color:#47321d}
 #words{font-size:21px;min-height:4em}
 #flowers{text-align:center}
 #flowersList{grid-template-columns:repeat(4,1fr);margin:42px 0}
@@ -60,16 +60,16 @@ figcaption{font-size:13px;color:#736456}
 h3{font-size:24px;margin:21px 0 8px}
 .pager{justify-content:center;gap:22px;font:17px Georgia}
 .pager button{border-color:#a89c8f;color:#43372c}
-#stories{background:#191511;color:#fff3e0}
-#stories small{color:#e5bd86}
+#stories{background:#faf7f1;color:#372f29}
+#stories small{color:#895b30}
 .stories{grid-template-columns:repeat(3,1fr);margin-top:45px}
-.stories p{color:#cec3b6}
+.stories p{color:#675c50}
 footer{padding:38px 9%;background:white;justify-content:space-between}
 footer img{width:155px}
-dialog{width:min(1050px,94vw);padding:0;border:0;background:black}
-dialog::backdrop{background:#000d}
+dialog{width:min(1050px,94vw);padding:0;border:0;background:#faf7f1}
+dialog::backdrop{background:#f6efdfde}
 video{display:block;width:100%;max-height:80vh}
-dialog button{position:absolute;right:10px;top:10px;color:white;background:#0009;z-index:2;border-radius:50%;font-size:30px;width:44px;height:44px}
+dialog button{position:absolute;right:10px;top:10px;color:#493828;background:#faf7f1;z-index:2;border-radius:50%;font-size:30px;width:44px;height:44px}
 @media(min-width:761px) and (max-aspect-ratio:6/5){
 .photos img{object-position:51% 40%}
 }
@@ -81,7 +81,7 @@ header{margin:0 4%}.logo{width:138px}nav{gap:2vw}.intro,.controls{left:6%}
 header{height:80px;gap:14px;margin:0 5%;position:relative}
 header:has(nav.open){z-index:2}
 .menu{display:block;font-size:22px}
-nav{display:none;position:absolute;top:100%;width:100%;background:#1d1814;padding:25px;gap:24px;flex-direction:column}
+nav{display:none;position:absolute;top:100%;width:100%;background:#faf7f1;padding:25px;gap:24px;flex-direction:column}
 nav.open{display:flex}
 .film{margin-left:auto;font-size:13px;padding:9px 13px;gap:7px}
 .logo{width:120px}
@@ -113,7 +113,7 @@ footer{font-size:13px}footer img{width:125px}
 #swatches button{width:min(20%,80px);border-radius:50%;outline-offset:4px}
 #swatches img{aspect-ratio:1;object-fit:cover;border-radius:50%}
 #swatches [aria-pressed=true]{outline:2px solid #876540}
-#sound{position:fixed;z-index:3;bottom:24px;right:2.6%;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 17px;border-radius:40px;background:#211b16ed;border:1px solid #e4c49588;box-shadow:0 4px 22px #21160524;color:#f8e0bd}
+#sound{position:fixed;z-index:3;bottom:24px;right:2.6%;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 17px;border-radius:40px;background:#fff9ee;border:1px solid #c6ad8a;box-shadow:0 4px 22px #21160524;color:#57412a}
 #sound b{font-size:13px;font-weight:normal}
 #sound span{display:flex;align-items:center;gap:3px}
 #sound i{background:currentColor;width:2px;height:18px;border-radius:4px;transform:scaleY(.28)}
@@ -175,19 +175,24 @@ footer{padding-right:max(11%,180px)}
  .heroActions{gap:10px}
  .heroActions a{width:min(39vw,145px);margin-top:19px;height:44px;justify-content:center;padding:0;gap:8px;font-size:14px}
 }
-#backTop:not([hidden]){display:grid;place-items:center;position:fixed;z-index:3;bottom:82px;right:2.6%;width:46px;height:46px;border-radius:50%;background:#211b16ed;color:#f8e0bd;border:1px solid #e4c49588;box-shadow:0 4px 22px #21160524}
+#backTop:not([hidden]){display:grid;place-items:center;position:fixed;z-index:3;bottom:82px;right:2.6%;width:46px;height:46px;border-radius:50%;background:#fff9ee;color:#57412a;border:1px solid #c6ad8a;box-shadow:0 4px 22px #21160524}
 #backTop svg{transform:rotate(-90deg)}
 #backTop:hover{background:#f7e0be;color:#3f2b1c}
 @media(max-width:760px){#backTop:not([hidden]){right:5%;bottom:76px;width:44px;height:44px}}
 
-.hero{background:#396965}
-.hero .photos img:first-child{left:43%;width:57%;object-position:50% 68%}
-.hero .photos:after{background:linear-gradient(90deg,#355f60,#396965 43%,transparent 64%),linear-gradient(#204f50d9,transparent 26%,transparent 73%,#234e50ed)}
-.hero .intro p{color:#fff6e8}
-.hero .label{color:#ffe0a9}
-.hero nav{background-color:transparent}
+
+.hero{background:#faf7f1;color:#423326}
+.hero .photos img{left:43%;width:57%;object-position:50% 68%}
+.hero .photos img:nth-child(2){object-position:50% 53%}
+.hero .photos:after{background:linear-gradient(90deg,#faf7f1 43%,transparent 62%),linear-gradient(#faf7f1 0%,#faf7f1eb 9%,transparent 30%,transparent 76%,#faf7f1f5 100%)}
+.hero .intro p,.hero .controls,#current{color:#53412e}
+.hero .label,nav a:hover{color:#875628}
+.hero .track{background:#d9c7ad}
+.hero .track i{background:#916033}
+.hero .film,.hero .controls button,.hero .custom{background:#fffaf0e8;color:#493828;border-color:#a78b68}
+.hero .explore{background:#eed9b6;color:#49331d}
+.hero :is(.film,.controls button,.custom,.explore):hover{background:#e6c899}
 @media(max-width:760px){
- .hero nav.open{background:#355f60}
- .hero .photos img:first-child{left:0;width:100%;object-position:50% 74%}
- .hero .photos:after{background:linear-gradient(#355f60,#396965 42%,transparent 59%,transparent 78%,#355f60 98%)}
+ .hero .photos img{left:0;width:100%;object-position:50% 74%}
+ .hero .photos:after{background:linear-gradient(#faf7f1 42%,transparent 57%,transparent 77%,#faf7f1 96%)}
 }
