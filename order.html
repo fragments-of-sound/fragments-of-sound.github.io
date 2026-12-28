@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <title>開始客製｜片片聲跡</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src https://script.google.com https://script.googleusercontent.com">
-<link rel="stylesheet" href="order.css">
-<script defer src="order.js"></script>
+<link rel="stylesheet" href="order.css?v=wait1">
+<script defer src="order.js?v=wait1"></script>
 </head>
 <body>
 <header><a href="index.html"><img src="assets/brand.svg" alt="片片聲跡"></a><span>客製訂購 ・ 展場自取</span><a href="index.html">← 回首頁</a></header>
@@ -57,6 +57,10 @@
  <button class="primary" id="reset">再做一份禮物</button>
  </section>
  <div id="error" role="alert" tabindex="-1"></div>
+ <div id="uploadStatus" hidden>
+  <div class="uploadLine"><strong id="phase" role="status"></strong><span role="timer" id="elapsed"></span></div>
+  <div id="uploadHint"></div>
+ </div>
 
  <footer><button id="prev">上一步</button><button class="primary" id="next">下一步 →</button></footer>
 </div>

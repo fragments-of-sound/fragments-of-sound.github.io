@@ -74,5 +74,11 @@ dt{color:#79644d}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
  #colors{gap:6px}
 }
 @media(max-width:410px){#flowers button{flex-direction:column;text-align:center}#flowers img{width:66px}}
+#uploadStatus{margin-top:18px;padding:14px 16px;border-radius:14px;background:#efe6d6;color:#604631;font-size:14px}
+.uploadLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.uploadLine:before{content:"";width:16px;height:16px;border:2px solid #d6bfa4;border-top-color:#855027;border-radius:50%;animation:spinUpload 1s linear infinite}
+#elapsed{margin-left:auto;font-variant-numeric:tabular-nums}
+@keyframes spinUpload{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.uploadLine:before{animation:none}}
 
 button:disabled{opacity:.55;cursor:wait}.agree{display:flex;gap:10px;align-items:start}.agree input{width:20px;height:20px;flex:none}.privacy{font-size:14px;color:#604631;background:#efe6d6;padding:16px;border-radius:12px}#serial{display:block;font:600 20px monospace;overflow-wrap:anywhere}#error:empty{display:none}footer{margin-top:20px}

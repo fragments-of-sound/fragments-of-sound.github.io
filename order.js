@@ -131,8 +131,21 @@ function issue(text){
  error(text)
  $('#error').focus()
 }
+let waitTimer
 function busy(on){
  pending=on
+ clearInterval(waitTimer)
+ $('#uploadStatus').hidden=!on
+ if(on){
+  const start=Date.now()
+  const bytes=$('#pic').files[0].size+$('#song').files[0].size
+  $('#phase').textContent='正在讀取附件'
+  $('#uploadHint').textContent=bytes>=5*1024*1024?'檔案較大，請耐心等候，先別關閉或重新整理頁面。':'較大的檔案需要更多時間，請保持頁面開啟。'
+  const tick=()=>$('#elapsed').textContent='已等待 '+Math.floor((Date.now()-start)/1000)+' 秒'
+  tick()
+  waitTimer=setInterval(tick,1000)
+  $('#uploadStatus').scrollIntoView({block:'nearest'})
+ }
  $('#prev').disabled=on||uncertain
  $('#next').disabled=$('#consent').disabled=on
  $('#next').textContent=on?'上傳中，請勿關閉…':'確認送出訂單'
@@ -142,6 +155,8 @@ const endpoint='https://script.google.com/macros/s/AKfycbw023Td-6Ji3Y2oXaarIBJXJ
 function encode(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader()
+  const limit=setTimeout(()=>reader.abort(),60000)
+  reader.onloadend=()=>clearTimeout(limit)
   reader.onload=()=>resolve({type:file.type,base64:reader.result.split(',')[1]})
   reader.onerror=reader.onabort=()=>reject(new Error('read'))
   reader.readAsDataURL(file)
@@ -174,14 +189,22 @@ async function submit(){
   clearPersonal()
   show(5)
  }
+ let pic,song
  try{
-  const [pic,song]=await Promise.all([encode($('#pic').files[0]),encode($('#song').files[0])])
+  [pic,song]=await Promise.all([encode($('#pic').files[0]),encode($('#song').files[0])])
+ }catch(e){
+  busy(false)
+  return issue('這次未送出。無法讀取附件，請確認檔案可用後再試。')
+ }
+ try{
+  $('#phase').textContent='上傳並等待確認'
   const response=await fetch(endpoint,{
    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
    headers:{'Content-Type':'text/plain'},signal:AbortSignal.timeout(180000),
    body:JSON.stringify({data:$('#data').value,pic,song})
   })
   if(!response.ok)return failed()
+  $('#phase').textContent='正在確認訂單'
   received(await response.json())
  }catch(e){failed()}
 }
