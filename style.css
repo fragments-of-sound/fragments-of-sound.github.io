@@ -181,10 +181,10 @@ footer{padding-right:max(11%,180px)}
 @media(max-width:760px){#backTop:not([hidden]){right:5%;bottom:76px;width:44px;height:44px}}
 
 
-.hero{background:#faf7f1;color:#423326}
+.hero{background:#ece6db;color:#423326}
 .hero .photos img{left:43%;width:57%;object-position:50% 68%}
 .hero .photos img:nth-child(2){object-position:50% 53%}
-.hero .photos:after{background:linear-gradient(90deg,#faf7f1 43%,#faf7f1fc 45%,#faf7f1eb 48%,#faf7f1bc 52%,#faf7f175 56%,#faf7f12e 60%,#faf7f109 64%,transparent 68%),linear-gradient(#faf7f1 0%,#faf7f1eb 9%,transparent 30%,transparent 69%,#faf7f110 75%,#faf7f152 81%,#faf7f1ae 87%,#faf7f1ef 93%,#faf7f1 99%)}
+.hero .photos:after{background:linear-gradient(90deg,#ece6db 43%,#ece6dbfc 45%,#ece6dbeb 48%,#ece6dbbc 52%,#ece6db75 56%,#ece6db2e 60%,#ece6db09 64%,transparent 68%),linear-gradient(#ece6db 0%,#ece6dbeb 9%,transparent 30%,transparent 69%,#ece6db10 75%,#ece6db52 81%,#ece6dbae 87%,#ece6dbef 93%,#ece6db 99%)}
 .hero .intro p,.hero .controls,#current{color:#53412e}
 .hero .label,nav a:hover{color:#875628}
 .hero .track{background:#d9c7ad}
@@ -194,5 +194,5 @@ footer{padding-right:max(11%,180px)}
 .hero :is(.film,.controls button,.custom,.explore):hover{background:#e6c899}
 @media(max-width:760px){
  .hero .photos img{left:0;width:100%;object-position:50% 74%}
- .hero .photos:after{background:linear-gradient(#faf7f1 42%,#faf7f1ee 46%,#faf7f180 52%,#faf7f111 58%,transparent 62%,transparent 75%,#faf7f11a 80%,#faf7f19c 88%,#faf7f1f5 95%,#faf7f1 98%)}
+ .hero .photos:after{background:linear-gradient(#ece6db 42%,#ece6dbee 46%,#ece6db80 52%,#ece6db11 58%,transparent 62%,transparent 75%,#ece6db1a 80%,#ece6db9c 88%,#ece6dbf5 95%,#ece6db 98%)}
 }
