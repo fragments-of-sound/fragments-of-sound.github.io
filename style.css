@@ -179,3 +179,15 @@ footer{padding-right:max(11%,180px)}
 #backTop svg{transform:rotate(-90deg)}
 #backTop:hover{background:#f7e0be;color:#3f2b1c}
 @media(max-width:760px){#backTop:not([hidden]){right:5%;bottom:76px;width:44px;height:44px}}
+
+.hero{background:#396965}
+.hero .photos img:first-child{left:43%;width:57%;object-position:50% 68%}
+.hero .photos:after{background:linear-gradient(90deg,#355f60,#396965 43%,transparent 64%),linear-gradient(#204f50d9,transparent 26%,transparent 73%,#234e50ed)}
+.hero .intro p{color:#fff6e8}
+.hero .label{color:#ffe0a9}
+.hero nav{background-color:transparent}
+@media(max-width:760px){
+ .hero nav.open{background:#355f60}
+ .hero .photos img:first-child{left:0;width:100%;object-position:50% 74%}
+ .hero .photos:after{background:linear-gradient(#355f60,#396965 42%,transparent 59%,transparent 78%,#355f60 98%)}
+}
