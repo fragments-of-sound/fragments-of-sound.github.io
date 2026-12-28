@@ -1,0 +1,14 @@
+@font-face{
+ font-family:Huninn;
+ src:url("assets/Huninn.woff2") format("woff2");
+ font-display:swap;
+}
+:root{
+ --round:"華康中圓體","華康中圓體(P)","華康圓體","華康圓體 Std W5","DFYuan-Md","DFPYuan-Md","DFYuanStd-W5","華康細圓體","華康粗圓體",Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+body,h1,h2,h3,h4,#words,.label,small,.controls,.pager,li:before,#serial,button,input,textarea,select,option{font-family:var(--round)}
+input::file-selector-button{font-family:inherit}
+.intro h1 img{width:clamp(310px,34vw,620px);height:auto;filter:brightness(.72)}
+@media(max-width:760px){
+ .intro h1 img{width:min(78vw,335px)}
+}
