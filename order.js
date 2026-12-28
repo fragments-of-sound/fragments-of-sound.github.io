@@ -48,7 +48,32 @@ function preview(){
 }
 const urls={}
 const invalid=new Set()
+let preparedPhoto
+function preparePhoto(file){
+ if(preparedPhoto?.file===file)return preparedPhoto.ready
+ const img=$('#photo')
+ const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight))
+ if(file.size<1024*1024||!img.complete||!img.naturalWidth)return Promise.resolve(file)
+ const ready=new Promise(resolve=>{
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale))
+  canvas.height=Math.max(1,Math.round(img.naturalHeight*scale))
+  const ctx=canvas.getContext('2d')
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(img,0,0,canvas.width,canvas.height)
+  const type=file.type==='image/jpeg'?'image/jpeg':'image/webp'
+  const timer=setTimeout(()=>resolve(file),4000)
+  canvas.toBlob(blob=>{
+   clearTimeout(timer)
+   canvas.width=canvas.height=0
+   resolve(blob?.type===type&&blob.size>0&&blob.size<file.size*.95?blob:file)
+  },type,.92)
+ }).catch(()=>file)
+ preparedPhoto={file,ready}
+ return ready
+}
 function media(key,file){
+ if(key==='pic')preparedPhoto=null
  const el=fields[key]
  if(urls[key])URL.revokeObjectURL(urls[key])
  urls[key]=file?URL.createObjectURL(file):null
@@ -191,7 +216,7 @@ async function submit(){
  }
  let pic,song
  try{
-  [pic,song]=await Promise.all([encode($('#pic').files[0]),encode($('#song').files[0])])
+  [pic,song]=await Promise.all([preparePhoto($('#pic').files[0]).then(encode),encode($('#song').files[0])])
  }catch(e){
   busy(false)
   return issue('這次未送出。無法讀取附件，請確認檔案可用後再試。')
@@ -215,6 +240,7 @@ $('#next').onclick=()=>{
  if(step===2){
   if(invalid.size||!$('#pic').files.length||!$('#song').files.length)return issue('請選取一張照片與一個音檔，範例僅供預覽。')
   if(!$('#photo').naturalWidth||$('audio').readyState===0)return issue('請等候影音載入，或重新選擇可預覽的檔案。')
+  preparePhoto($('#pic').files[0])
  }
  if(step===3){
   if(!$('#nickname').value.trim())return issue('請輸入取件暱稱。')
