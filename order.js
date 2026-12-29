@@ -125,7 +125,7 @@ function updateSource(){
  $('.sources>div').classList.toggle('active',!!$('#song').files.length)
  $('#linkStatus').textContent=linked?(videoLink()?'已選用 YouTube 連結':'請貼上完整的 YouTube 影片網址'):''
  $('audio').hidden=$('#songName').hidden=linked
- $('#limit').textContent='最多 '+$('#note').maxLength+' 字'
+
 }
 youtube.oninput=()=>{
  if(youtube.value.trim()){fields.song.pause();media('song')}
