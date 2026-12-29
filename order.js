@@ -125,20 +125,14 @@ function updateSource(){
  $('.sources>div').classList.toggle('active',!!$('#song').files.length)
  $('#linkStatus').textContent=linked?(videoLink()?'已選用 YouTube 連結':'請貼上完整的 YouTube 影片網址'):''
  $('audio').hidden=$('#songName').hidden=linked
- $('#note').maxLength=linked?48:80
  $('#limit').textContent='最多 '+$('#note').maxLength+' 字'
 }
 youtube.oninput=()=>{
  if(youtube.value.trim()){fields.song.pause();media('song')}
  updateSource()
 }
-// Legacy Apps Script requires a WAV attachment. The order text carries the URL.
-function silentWav(){
- const header=Uint8Array.from(atob('UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAA='),c=>c.charCodeAt(0))
- return new File([header,new Uint8Array(1600)],'youtube.wav',{type:'audio/wav'})
-}
 function review(){
- const lines=[['造型',forms[model][0]],['唱片',colors[color][0]],['花朵',flowerNames()],['照片',$('#picName').textContent],['音樂',videoLink()||$('#songName').textContent],['取件暱稱',$('#nickname').value.trim()],['聯絡方式',$('#contact').value.trim()],['展場自取',$('#time').value],['留言',$('#note').value.trim()||'無']]
+ const lines=[['造型',forms[model][0]],['唱片',colors[color][0]],['花朵',flowerNames()],['照片',$('#picName').textContent],[videoLink()?'YouTube 連結':'音樂',videoLink()||$('#songName').textContent],['取件暱稱',$('#nickname').value.trim()],['聯絡方式',$('#contact').value.trim()],['展場自取',$('#time').value],['留言',$('#note').value.trim()||'無']]
  $('dl').replaceChildren()
  for(const [key,value] of lines){
   const label=document.createElement('dt'),text=document.createElement('dd')
@@ -198,7 +192,7 @@ function busy(on){
  $('#uploadStatus').hidden=!on
  if(on){
   const start=Date.now()
-  const bytes=$('#pic').files[0].size+($('#song').files[0]?.size||1644)
+  const bytes=$('#pic').files[0].size+($('#song').files[0]?.size||0)
   $('#phase').textContent='正在讀取附件'
   $('#uploadHint').textContent=bytes>=5*1024*1024?'檔案較大，請耐心等候，先別關閉或重新整理頁面。':'較大的檔案需要更多時間，請保持頁面開啟。'
   const tick=()=>$('#elapsed').textContent='已等待 '+Math.floor((Date.now()-start)/1000)+' 秒'
@@ -229,7 +223,7 @@ async function submit(){
  $('#data').value=JSON.stringify({key:requestKey,model:forms[model][0],color:colors[color][0],
   flowers:Array.from(picked,i=>flowers[i][0]),nickname:$('#nickname').value.trim(),
   contact:$('#contact').value.trim(),time:$('#time').selectedIndex?'下午':'上午',
-  note:(videoLink()?videoLink()+'　':'')+$('#note').value.trim().replace(/[\r\n]+/g,' '),consent:true})
+  youtube:videoLink(),note:$('#note').value.trim().replace(/[\r\n]+/g,' '),consent:true})
  error('')
  busy(true)
  const failed=()=>{
@@ -251,7 +245,7 @@ async function submit(){
  }
  let pic,song
  try{
-  [pic,song]=await Promise.all([preparePhoto($('#pic').files[0]).then(encode),encode(videoLink()?silentWav():$('#song').files[0])])
+  [pic,song]=await Promise.all([preparePhoto($('#pic').files[0]).then(encode),videoLink()?undefined:encode($('#song').files[0])])
  }catch(e){
   busy(false)
   return issue('這次未送出。無法讀取附件，請確認檔案可用後再試。')
@@ -280,7 +274,6 @@ $('#next').onclick=()=>{
   preparePhoto($('#pic').files[0])
  }
  if(step===3){
-  if($('#note').value.length>$('#note').maxLength)return issue('使用 YouTube 連結時，請將留言縮短至 48 字內。')
   if(!$('#nickname').value.trim())return issue('請輸入取件暱稱。')
   if(!/^([^\s@]+@[^\s@]+\.[^\s@]+|09\d{8})$/.test($('#contact').value.trim()))return issue('請輸入電子信箱或 09 開頭的 10 碼手機號碼。')
  }
