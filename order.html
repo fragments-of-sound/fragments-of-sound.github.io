@@ -6,9 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <title>開始客製｜片片聲跡</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src https://script.google.com https://script.googleusercontent.com">
-<link rel="stylesheet" href="order.css?v=ivory3">
+<link rel="stylesheet" href="order.css?v=music2">
 <link rel="stylesheet" href="type.css?v=round1">
-<script defer src="order.js?v=photo1"></script>
+<script defer src="order.js?v=music2"></script>
 </head>
 <body>
 <header><a href="index.html"><img src="assets/brand.svg" alt="片片聲跡"></a><span>客製訂購 ・ 展場自取</span><a href="index.html">← 回首頁</a></header>
@@ -34,9 +34,9 @@
  <h3>唱片照片</h3><p>JPG、PNG 或 WebP，最多 10 MB</p>
  <div class="row"><button type="button" id="sample">使用範例圖</button><label class="upload">選擇照片<input name="pic" id="pic" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
  <p id="picName"></p>
- <h3>想放進唱片的聲音</h3><p>MP3、WAV 或 M4A，最多 25 MB</p>
- <div class="row"><button type="button" id="track">使用範例曲</button><label class="upload">選擇音樂<input name="song" id="song" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/mp4"></label></div>
- <p id="songName"></p><audio controls preload="none" src="assets/echo.wav"></audio></form>
+ <h3>想放進唱片的聲音</h3><p>上傳音檔或貼上 YouTube 連結，擇一即可。</p><div class="sources"><div><strong>上傳音檔</strong><small>MP3、WAV 或 M4A・上限 25 MB</small>
+ <div class="row"><button type="button" id="track">使用範例曲</button><label class="upload">選擇音檔<input name="song" id="song" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/mp4"></label></div>
+ <p id="songName"></p><audio controls preload="none" src="assets/echo.wav"></audio></div><div><label for="youtube"><strong>YouTube 連結</strong></label><small>請使用公開或不公開的單支影片</small><input id="youtube" type="url" autocomplete="off" placeholder="https://youtu.be/…"><small id="linkStatus" aria-live="polite"></small></div></div></form>
  </section>
  <section hidden>
  <h1 tabindex="-1">到展場取件</h1><p id="contactHint">請留下取件暱稱和一種聯絡方式，方便團隊確認製作細節與取件時間。</p>
@@ -44,13 +44,13 @@
  <label>取件暱稱<input id="nickname" autocomplete="off" placeholder="例如 小花" maxlength="18"></label>
  <label>電子信箱或手機號碼<input id="contact" maxlength="120" autocomplete="off" placeholder="電子信箱或 09 開頭的 10 碼手機號碼"></label>
  <label>取件時段<select id="time"><option>展覽期間 上午 10:00–12:00</option><option>展覽期間 下午 13:00–16:00</option></select></label>
- <label>送給對方的一句話（選填）<textarea id="note" autocomplete="off" rows="3" maxlength="80"></textarea></label>
+ <label>送給對方的一句話（選填）<small id="limit"></small><textarea id="note" autocomplete="off" rows="3" maxlength="80"></textarea></label>
  </section>
  <section hidden>
  <h1 tabindex="-1">確認你的禮物</h1><p id="reviewHint">核對資料及附件。送出後請等候訂單編號出現。</p>
  <dl></dl>
- <div class="privacy">片片聲跡團隊使用聯絡資料、照片、音檔及留言製作客製作品與聯絡取件。資料存放在專用 Google 雲端硬碟。每日檢查訂單狀態，完成滿 30 天或取消滿 7 天後移至垃圾桶，Google 通常再保留 30 天。待處理及製作中訂單會繼續保留。如需更正、取消或提前刪除，請向展場團隊提供訂單編號。</div>
- <label class="agree"><input type="checkbox" id="consent">我已閱讀並同意上述用途，且有權提供這些照片及音檔。</label>
+ <div class="privacy">片片聲跡團隊使用聯絡資料、照片、音檔或連結及留言製作客製作品與聯絡取件。資料存放在專用 Google 雲端硬碟。每日檢查訂單狀態，完成滿 30 天或取消滿 7 天後移至垃圾桶，Google 通常再保留 30 天。待處理及製作中訂單會繼續保留。如需更正、取消或提前刪除，請向展場團隊提供訂單編號。</div>
+ <label class="agree"><input type="checkbox" id="consent">我已閱讀並同意上述用途，且有權提供這些照片與音樂內容。</label>
  </section>
  <section hidden>
  <small>THANK YOU</small><h1 tabindex="-1">已收到你的訂單</h1><p>訂單編號 <strong id="serial"></strong></p>
